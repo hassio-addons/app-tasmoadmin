@@ -12,7 +12,7 @@ ARG TASMOADMIN_VERSION="v5.1.2"
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache \
-        nginx=1.30.8-r1 \
+        nginx=1.30.8-r2 \
         php85-curl=8.5.13-r0 \
         php85-dom=8.5.13-r0 \
         php85-fpm=8.5.13-r0 \
