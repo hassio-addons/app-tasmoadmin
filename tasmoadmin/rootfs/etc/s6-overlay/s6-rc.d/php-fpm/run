@@ -1,8 +1,8 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
 # ==============================================================================
-# Home Assistant Community Add-on: TasmoAdmin
+# Home Assistant Community App: TasmoAdmin
 # Runs the PHP-FPM daemon
 # ==============================================================================
 bashio::log.info "Starting PHP-FPM server..."
-exec php-fpm83 -R --nodaemonize
+exec php-fpm85 -R --nodaemonize

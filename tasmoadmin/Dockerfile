@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:18.1.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
@@ -7,24 +7,23 @@ FROM ${BUILD_FROM}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
-ARG TASMOADMIN_VERSION="v4.3.1"
+ARG TASMOADMIN_VERSION="v5.1.2"
 
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache \
-        nginx=1.28.0-r3 \
-        php83-curl=8.3.24-r0 \
-        php83-dom=8.3.24-r0 \
-        php83-fpm=8.3.24-r0 \
-        php83-iconv=8.3.24-r0 \
-        php83-mbstring=8.3.24-r0 \
-        php83-opcache=8.3.24-r0 \
-        php83-session=8.3.24-r0 \
-        php83-zip=8.3.24-r0 \
-        php83=8.3.24-r0 \
+        nginx=1.30.8-r2 \
+        php85-curl=8.5.13-r0 \
+        php85-dom=8.5.13-r0 \
+        php85-fpm=8.5.13-r0 \
+        php85-iconv=8.5.13-r0 \
+        php85-mbstring=8.5.13-r0 \
+        php85-session=8.5.13-r0 \
+        php85-zip=8.5.13-r0 \
+        php85=8.5.13-r0 \
     \
     && apk add --no-cache --virtual .build-dependencies \
-        composer=2.8.10-r0 \
+        composer=2.10.3-r0 \
     \
     && curl -J -L -o /tmp/tasmoadmin.tar.gz \
         "https://github.com/TasmoAdmin/TasmoAdmin/releases/download/${TASMOADMIN_VERSION}/tasmoadmin_${TASMOADMIN_VERSION}.tar.gz" \
@@ -69,13 +68,13 @@ LABEL \
     io.hass.arch="${BUILD_ARCH}" \
     io.hass.type="addon" \
     io.hass.version=${BUILD_VERSION} \
-    maintainer="Franck Nijhof <frenck@addons.community>" \
+    maintainer="Franck Nijhof <opensource@frenck.dev>" \
     org.opencontainers.image.title="${BUILD_NAME}" \
     org.opencontainers.image.description="${BUILD_DESCRIPTION}" \
-    org.opencontainers.image.vendor="Home Assistant Community Add-ons" \
-    org.opencontainers.image.authors="Franck Nijhof <frenck@addons.community>" \
+    org.opencontainers.image.vendor="Home Assistant Community Apps" \
+    org.opencontainers.image.authors="Franck Nijhof <opensource@frenck.dev>" \
     org.opencontainers.image.licenses="MIT" \
-    org.opencontainers.image.url="https://addons.community" \
+    org.opencontainers.image.url="https://frenck.dev/home-assistant-apps" \
     org.opencontainers.image.source="https://github.com/${BUILD_REPOSITORY}" \
     org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/README.md" \
     org.opencontainers.image.created=${BUILD_DATE} \
