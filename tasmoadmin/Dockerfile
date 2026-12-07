@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.11
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
@@ -7,20 +7,20 @@ FROM ${BUILD_FROM}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
-ARG TASMOADMIN_VERSION="v5.0.0"
+ARG TASMOADMIN_VERSION="v5.1.2"
 
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache \
-        nginx=1.30.6-r0 \
-        php85-curl=8.5.12-r0 \
-        php85-dom=8.5.12-r0 \
-        php85-fpm=8.5.12-r0 \
-        php85-iconv=8.5.12-r0 \
-        php85-mbstring=8.5.12-r0 \
-        php85-session=8.5.12-r0 \
-        php85-zip=8.5.12-r0 \
-        php85=8.5.12-r0 \
+        nginx=1.30.8-r2 \
+        php85-curl=8.5.13-r0 \
+        php85-dom=8.5.13-r0 \
+        php85-fpm=8.5.13-r0 \
+        php85-iconv=8.5.13-r0 \
+        php85-mbstring=8.5.13-r0 \
+        php85-session=8.5.13-r0 \
+        php85-zip=8.5.13-r0 \
+        php85=8.5.13-r0 \
     \
     && apk add --no-cache --virtual .build-dependencies \
         composer=2.10.3-r0 \
