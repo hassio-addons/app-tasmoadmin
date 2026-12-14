@@ -18,6 +18,7 @@ RUN \
         php85-fpm=8.5.13-r0 \
         php85-iconv=8.5.13-r0 \
         php85-mbstring=8.5.13-r0 \
+        php85-openssl=8.5.13-r0 \
         php85-session=8.5.13-r0 \
         php85-zip=8.5.13-r0 \
         php85=8.5.13-r0 \
