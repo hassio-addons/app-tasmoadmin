@@ -13,18 +13,18 @@ ARG TASMOADMIN_VERSION="v5.1.2"
 RUN \
     apk add --no-cache \
         nginx=1.30.9-r0 \
-        php85-curl=8.5.13-r0 \
-        php85-dom=8.5.13-r0 \
-        php85-fpm=8.5.13-r0 \
-        php85-iconv=8.5.13-r0 \
-        php85-mbstring=8.5.13-r0 \
-        php85-openssl=8.5.13-r0 \
-        php85-session=8.5.13-r0 \
-        php85-zip=8.5.13-r0 \
-        php85=8.5.13-r0 \
+        php85-curl=8.5.14-r0 \
+        php85-dom=8.5.14-r0 \
+        php85-fpm=8.5.14-r0 \
+        php85-iconv=8.5.14-r0 \
+        php85-mbstring=8.5.14-r0 \
+        php85-openssl=8.5.14-r0 \
+        php85-session=8.5.14-r0 \
+        php85-zip=8.5.14-r0 \
+        php85=8.5.14-r0 \
     \
     && apk add --no-cache --virtual .build-dependencies \
-        composer=2.10.3-r0 \
+        composer=2.11.4-r0 \
     \
     && curl -J -L -o /tmp/tasmoadmin.tar.gz \
         "https://github.com/TasmoAdmin/TasmoAdmin/releases/download/${TASMOADMIN_VERSION}/tasmoadmin_${TASMOADMIN_VERSION}.tar.gz" \
