@@ -8,7 +8,7 @@
   "commitMessageTopic": "{{depName}}",
   "customDatasources": {
     "alpine": {
-      "defaultRegistryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/",
+      "defaultRegistryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/",
       "format": "html"
     }
   },
@@ -33,7 +33,7 @@
       ],
       "versioningTemplate": "loose",
       "datasourceTemplate": "custom.alpine",
-      "depNameTemplate": "alpine_3_24/{{package}}",
+      "depNameTemplate": "alpine_3_25/{{package}}",
       "extractVersionTemplate": "^{{{package}}}-(?<version>\\d.*)\\.apk$"
     },
     {
@@ -55,18 +55,19 @@
       "description": "Packages that live in the Alpine community repository",
       "matchDatasources": ["custom.alpine"],
       "matchPackageNames": [
-        "alpine_3_24/composer",
-        "alpine_3_24/php85",
-        "alpine_3_24/php85-curl",
-        "alpine_3_24/php85-dom",
-        "alpine_3_24/php85-fpm",
-        "alpine_3_24/php85-iconv",
-        "alpine_3_24/php85-mbstring",
-        "alpine_3_24/php85-session",
-        "alpine_3_24/php85-zip"
+        "alpine_3_25/composer",
+        "alpine_3_25/php85",
+        "alpine_3_25/php85-curl",
+        "alpine_3_25/php85-dom",
+        "alpine_3_25/php85-fpm",
+        "alpine_3_25/php85-iconv",
+        "alpine_3_25/php85-mbstring",
+        "alpine_3_25/php85-openssl",
+        "alpine_3_25/php85-session",
+        "alpine_3_25/php85-zip"
       ],
       "registryUrls": [
-        "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/"
+        "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/"
       ]
     },
     {
