@@ -4,18 +4,18 @@
 # Home Assistant Community App: TasmoAdmin
 # Configures NGINX for use with TasmoAdmin
 # ==============================================================================
-declare certfile
-declare keyfile
 
 bashio::config.require.ssl
+bashio::var.json \
+    certfile "$(bashio::config 'certfile')" \
+    keyfile "$(bashio::config 'keyfile')" \
+    ssl "^$(bashio::config 'ssl')" \
+    | tempio \
+        -template /etc/nginx/templates/direct.gtpl \
+        -out /etc/nginx/servers/direct.conf
 
-if bashio::config.true 'ssl'; then
-    rm /etc/nginx/nginx.conf
-    mv /etc/nginx/nginx-ssl.conf /etc/nginx/nginx.conf
-
-    certfile=$(bashio::config 'certfile')
-    keyfile=$(bashio::config 'keyfile')
-
-    sed -i "s#%%certfile%%#${certfile}#g" /etc/nginx/nginx.conf
-    sed -i "s#%%keyfile%%#${keyfile}#g" /etc/nginx/nginx.conf
+# NGINX doesn't start if it has to listen on IPv6 while the kernel lacks it
+if ! bashio::fs.file_exists '/proc/net/if_inet6'; then
+    find /etc/nginx/servers -type f -name '*.conf' \
+        -exec sed -i '/listen \[::\]/d' {} +
 fi
