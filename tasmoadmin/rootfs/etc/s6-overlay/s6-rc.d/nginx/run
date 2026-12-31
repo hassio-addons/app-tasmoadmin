@@ -8,4 +8,4 @@
 bashio::net.wait_for 9001
 
 bashio::log.info "Starting NGINX server..."
-exec nginx -g "daemon off;"
+exec nginx
