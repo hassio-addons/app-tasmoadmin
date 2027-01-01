@@ -1,11 +1,11 @@
 #!/command/with-contenv bashio
 # ==============================================================================
 # Home Assistant Community App: TasmoAdmin
-# Runs the Nginx daemon
+# Runs the NGINX daemon
 # ==============================================================================
 
 # Wait for PHP-FPM to become available
 bashio::net.wait_for 9001
 
-bashio::log.info "Starting NGINX server..."
+bashio::log.info "Starting NGINX..."
 exec nginx
