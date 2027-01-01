@@ -5,7 +5,7 @@
 # Configures TasmoAdmin
 # ==============================================================================
 
-# Ensure persistant storage exists
+# Ensure persistent storage exists
 if ! bashio::fs.directory_exists "/data/tasmoadmin"; then
     bashio::log.debug 'Data directory not initialized, doing that now...'
 
